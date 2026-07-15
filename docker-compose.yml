@@ -1,0 +1,17 @@
+services:
+  vest-api:
+    build: .
+    image: vest-api:latest
+    container_name: vest-api
+    restart: unless-stopped
+    # 从同目录的 .env 读取 DB 账号、JWT_SECRET、PORT 等（该文件不进镜像，运行时挂进来）
+    env_file:
+      - .env
+    ports:
+      - "8787:8787"
+    # ——— 如果 MySQL 和本容器在同一台机器上、用公网域名(www.ozhousemm.com)连不通 ———
+    # 说明：容器默认走 bridge 网络。若数据库就在 oz 本机，可能因 hairpin NAT 连不上公网自己。
+    # 解决办法二选一：
+    #   1) 用宿主机网络：注释掉上面的 ports，取消下面一行注释，并把 .env 里 DB_HOST 改成 127.0.0.1
+    # network_mode: host
+    #   2) 或者保持现状，确认 MySQL 允许该机公网 IP 连接即可。

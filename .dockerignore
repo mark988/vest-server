@@ -1,0 +1,15 @@
+# 不打进镜像的文件
+node_modules
+.env
+.env.local
+*.log
+npm-debug.log*
+.git
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose.yml
+DOCKER.md
+README.md
+deploy.sh
+.DS_Store
