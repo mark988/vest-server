@@ -1,0 +1,135 @@
+{
+  "title": "VEST Admin",
+  "login": {
+    "please_login": "Please sign in to manage products and users",
+    "default_creds": "Default account admin / 123456, please change after login"
+  },
+  "error": {
+    "enter_username_password": "Please enter username and password",
+    "invalid_credentials": "Invalid username or password",
+    "login_failed": "Login failed, please try again later",
+    "read_users_failed": "Failed to read users",
+    "username_required": "Username is required",
+    "password_too_short": "Password must be at least 4 characters",
+    "username_exists": "Username already exists",
+    "create_user_failed": "Failed to create user",
+    "invalid_user_id": "Invalid user ID",
+    "cannot_delete_self": "Cannot delete the currently logged-in user",
+    "keep_one_user": "At least one user must be kept",
+    "user_not_found": "User not found",
+    "delete_user_failed": "Failed to delete user",
+    "new_password_too_short": "New password must be at least 4 characters",
+    "old_password_incorrect": "Old password is incorrect",
+    "change_password_failed": "Failed to change password",
+    "read_products_failed": "Failed to read products",
+    "create_product_failed": "Failed to create product",
+    "update_product_failed": "Failed to update product",
+    "delete_product_failed": "Failed to delete product",
+    "partner_fields_required": "Shop/Contact/Phone/City are required",
+    "submit_failed": "Submission failed, please try again later",
+    "read_partners_failed": "Failed to read partner requests",
+    "delete_failed": "Failed to delete",
+    "token_expired": "Session expired"
+  },
+  "action": {
+    "login": "Login",
+    "logout": "Logout",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "save": "Save",
+    "add_product": "+ Add product",
+    "add_user": "+ Add user",
+    "refresh": "Refresh",
+    "cancel": "Cancel"
+  },
+  "label": {
+    "username": "Username",
+    "password": "Password"
+  },
+  "info": {
+    "total_items": "{{n}} items"
+  },
+  "toast": {
+    "user_deleted": "User deleted",
+    "partner_deleted": "Deleted"
+  },
+  "confirm": {
+    "delete_product": "Delete product \"{{name}}\"? This action cannot be undone.",
+    "delete_user": "Delete this user?",
+    "delete_partner": "Delete this partner request?"
+  },
+  "tab": {
+    "products": "Products",
+    "partners": "Partners",
+    "users": "Users",
+    "password": "Change password"
+  },
+  "products": {
+    "title": "Products",
+    "table": {
+      "image": "Image",
+      "item": "Item No.",
+      "cat": "Category",
+      "name": "Name",
+      "sort": "Sort",
+      "actions": "Actions"
+    },
+    "empty": "No products"
+  },
+  "partners": {
+    "title": "Partner Requests",
+    "empty": "No requests",
+    "table": {
+      "shop": "Shop name",
+      "contact": "Contact",
+      "phone": "Phone / Viber",
+      "city": "City",
+      "lang": "Language",
+      "submitted": "Submitted"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "table": {
+      "id": "ID",
+      "username": "Username",
+      "created": "Created"
+    }
+  },
+  "password": {
+    "title": "Change password",
+    "label": {
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password"
+    }
+  },
+  "userModal": {
+    "title": "Add user",
+    "label": {
+      "username": "Username",
+      "password": "Password"
+    }
+  },
+  "productModal": {
+    "title": {
+      "new": "Add product",
+      "edit": "Edit product"
+    },
+    "label": {
+      "category": "Category",
+      "item": "Item No.",
+      "name": "Name",
+      "desc": "Description",
+      "upload": "Upload images (you can select multiple files at once, or add them repeatedly; uploaded files will automatically go to OSS)",
+      "images": "Image URLs (one URL per line; uploaded images will be appended here)",
+      "sort": "Sort order (optional, leave 0 to append at the end; smaller numbers go first)"
+    },
+    "placeholder": {
+      "item": "e.g. U2116",
+      "images": "https://.../01.png\nhttps://.../02.png"
+    }
+  },
+  "categories": { "bag": "Bags", "bottle": "Bottles", "lunch": "Lunch", "acc": "Accessories" }
+}

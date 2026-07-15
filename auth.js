@@ -32,6 +32,8 @@ function authRequired(req, res, next) {
     req.user = jwt.verify(token, JWT_SECRET);
     next();
   } catch (e) {
+    // 尝试使用 i18n 如果可用（在 index.js 中会注入 i18next middleware）
+    if (req && req.t) return res.status(401).json({ error: req.t('error.token_expired') });
     return res.status(401).json({ error: '登录已过期，请重新登录' });
   }
 }

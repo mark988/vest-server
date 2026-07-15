@@ -30,7 +30,7 @@ publicRouter.post('/partners', async (req, res) => {
   const lang = String(body.lang || '').trim().slice(0, 8);
 
   if (!shop || !name || !phone || !city) {
-    return res.status(400).json({ error: '店名/联系人/电话/城市 均为必填' });
+    return res.status(400).json({ error: req.t('error.partner_fields_required') });
   }
   try {
     const [result] = await pool.query(
@@ -40,7 +40,7 @@ publicRouter.post('/partners', async (req, res) => {
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
     console.error('[POST /api/partners]', e.message);
-    res.status(500).json({ error: '提交失败，请稍后再试' });
+    res.status(500).json({ error: req.t('error.submit_failed') });
   }
 });
 
@@ -55,7 +55,7 @@ adminRouter.get('/partners', async (req, res) => {
     res.json({ partners: rows.map(rowToPartner) });
   } catch (e) {
     console.error('[GET /api/admin/partners]', e.message);
-    res.status(500).json({ error: '读取招商申请失败' });
+    res.status(500).json({ error: req.t('error.read_partners_failed') });
   }
 });
 
@@ -68,7 +68,7 @@ adminRouter.delete('/partners/:id', async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     console.error('[DELETE /api/admin/partners/:id]', e.message);
-    res.status(500).json({ error: '删除失败' });
+    res.status(500).json({ error: req.t('error.delete_failed') });
   }
 });
 

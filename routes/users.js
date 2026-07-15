@@ -14,7 +14,7 @@ router.get('/users', async (req, res) => {
     res.json({ users: rows });
   } catch (e) {
     console.error('[GET /api/admin/users]', e.message);
-    res.status(500).json({ error: '读取用户失败' });
+    res.status(500).json({ error: req.t('error.read_users_failed') });
   }
 });
 
@@ -22,8 +22,8 @@ router.get('/users', async (req, res) => {
 router.post('/users', async (req, res) => {
   const username = String((req.body && req.body.username) || '').trim();
   const password = String((req.body && req.body.password) || '');
-  if (!username) return res.status(400).json({ error: '用户名不能为空' });
-  if (password.length < 4) return res.status(400).json({ error: '密码至少 4 位' });
+  if (!username) return res.status(400).json({ error: req.t('error.username_required') });
+  if (password.length < 4) return res.status(400).json({ error: req.t('error.password_too_short') });
   try {
     const hash = await hashPassword(password);
     const [result] = await pool.query(
@@ -32,28 +32,28 @@ router.post('/users', async (req, res) => {
     );
     res.status(201).json({ user: { id: result.insertId, username } });
   } catch (e) {
-    if (e.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: '用户名已存在' });
+    if (e.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: req.t('error.username_exists') });
     console.error('[POST /api/admin/users]', e.message);
-    res.status(500).json({ error: '新增用户失败' });
+    res.status(500).json({ error: req.t('error.create_user_failed') });
   }
 });
 
 // 删除用户（不允许删除自己，也不允许删到一个不剩）
 router.delete('/users/:id', async (req, res) => {
   const id = Number(req.params.id);
-  if (!Number.isInteger(id)) return res.status(400).json({ error: '无效的用户 ID' });
+  if (!Number.isInteger(id)) return res.status(400).json({ error: req.t('error.invalid_user_id') });
   if (id === Number(req.user.uid)) {
-    return res.status(400).json({ error: '不能删除当前登录的自己' });
+    return res.status(400).json({ error: req.t('error.cannot_delete_self') });
   }
   try {
     const [cntRows] = await pool.query('SELECT COUNT(*) AS n FROM users');
-    if (cntRows[0].n <= 1) return res.status(400).json({ error: '至少保留一个用户' });
+    if (cntRows[0].n <= 1) return res.status(400).json({ error: req.t('error.keep_one_user') });
     const [result] = await pool.query('DELETE FROM users WHERE id=?', [id]);
-    if (result.affectedRows === 0) return res.status(404).json({ error: '用户不存在' });
+    if (result.affectedRows === 0) return res.status(404).json({ error: req.t('error.user_not_found') });
     res.json({ ok: true });
   } catch (e) {
     console.error('[DELETE /api/admin/users/:id]', e.message);
-    res.status(500).json({ error: '删除用户失败' });
+    res.status(500).json({ error: req.t('error.delete_user_failed') });
   }
 });
 
@@ -61,18 +61,18 @@ router.delete('/users/:id', async (req, res) => {
 router.post('/change-password', async (req, res) => {
   const oldPassword = String((req.body && req.body.oldPassword) || '');
   const newPassword = String((req.body && req.body.newPassword) || '');
-  if (newPassword.length < 4) return res.status(400).json({ error: '新密码至少 4 位' });
+  if (newPassword.length < 4) return res.status(400).json({ error: req.t('error.new_password_too_short') });
   try {
     const [rows] = await pool.query('SELECT * FROM users WHERE id=?', [req.user.uid]);
-    if (!rows.length) return res.status(404).json({ error: '用户不存在' });
+    if (!rows.length) return res.status(404).json({ error: req.t('error.user_not_found') });
     const ok = await verifyPassword(oldPassword, rows[0].password_hash);
-    if (!ok) return res.status(400).json({ error: '原密码不正确' });
+    if (!ok) return res.status(400).json({ error: req.t('error.old_password_incorrect') });
     const hash = await hashPassword(newPassword);
     await pool.query('UPDATE users SET password_hash=? WHERE id=?', [hash, req.user.uid]);
     res.json({ ok: true });
   } catch (e) {
     console.error('[POST /api/admin/change-password]', e.message);
-    res.status(500).json({ error: '修改密码失败' });
+    res.status(500).json({ error: req.t('error.change_password_failed') });
   }
 });
 

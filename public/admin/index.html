@@ -18,19 +18,19 @@
 <div id="view-login" class="min-h-screen flex items-center justify-center px-4">
   <form id="login-form" class="w-full max-w-sm bg-white rounded-2xl shadow-xl p-8">
     <div class="text-center mb-6">
-      <h1 class="text-2xl font-bold text-slate-900">VEST 管理后台</h1>
-      <p class="text-sm text-slate-400 mt-1">请登录后管理商品与用户</p>
+          <h1 class="text-2xl font-bold text-slate-900" data-i18n="title">VEST 管理后台</h1>
+          <p class="text-sm text-slate-400 mt-1" data-i18n="login.please_login">请登录后管理商品与用户</p>
     </div>
-    <label class="block text-sm font-medium text-slate-600 mb-1">账号</label>
+    <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="label.username">账号</label>
     <input id="login-username" type="text" autocomplete="username" value="admin"
       class="w-full px-3 py-2.5 mb-4 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-    <label class="block text-sm font-medium text-slate-600 mb-1">密码</label>
+    <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="label.password">密码</label>
     <input id="login-password" type="password" autocomplete="current-password"
       class="w-full px-3 py-2.5 mb-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
     <p id="login-error" class="text-sm text-red-500 h-5 mb-2"></p>
     <button type="submit"
-      class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors">登录</button>
-    <p class="text-xs text-slate-400 text-center mt-4">默认账号 admin / 123456，登录后请及时修改密码</p>
+      class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors" data-i18n="action.login">登录</button>
+    
   </form>
 </div>
 
@@ -40,20 +40,24 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
     <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="font-bold text-slate-900">VEST 管理后台</span>
+        <span class="font-bold text-slate-900">VEST Admin Panel</span>
       </div>
       <div class="flex items-center gap-4 text-sm">
-        <span class="text-slate-500">你好，<b id="cur-user" class="text-slate-700"></b></span>
-        <button id="btn-logout" class="text-slate-500 hover:text-red-500">退出登录</button>
+        <span class="text-slate-500" data-i18n="greeting">Hello，<b id="cur-user" class="text-slate-700"></b></span>
+        <select id="lang-select" class="text-sm bg-transparent border border-slate-100 rounded px-2 py-1">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+        <button id="btn-logout" class="text-slate-500 hover:text-red-500" data-i18n="action.logout">退出登录</button>
       </div>
     </div>
     <!-- 标签页 -->
     <div class="max-w-6xl mx-auto px-4">
       <nav class="flex gap-1 -mb-px">
-        <button data-tab="products" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500">商品管理</button>
-        <button data-tab="partners" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500">招商申请</button>
-        <button data-tab="users" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500">用户管理</button>
-        <button data-tab="password" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500">修改密码</button>
+        <button data-tab="products" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500" data-i18n="tab.products">商品管理</button>
+        <button data-tab="partners" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500" data-i18n="tab.partners">招商申请</button>
+        <button data-tab="users" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500" data-i18n="tab.users">用户管理</button>
+        <button data-tab="password" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500" data-i18n="tab.password">修改密码</button>
       </nav>
     </div>
   </header>
@@ -62,66 +66,66 @@
     <!-- 商品管理 -->
     <section id="tab-products" class="tab-panel">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-slate-900">商品列表 <span id="product-count" class="text-sm font-normal text-slate-400"></span></h2>
-        <button id="btn-add-product" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg">+ 新增商品</button>
+        <h2 class="text-lg font-bold text-slate-900" data-i18n="products.title">商品列表 <span id="product-count" class="text-sm font-normal text-slate-400"></span></h2>
+        <button id="btn-add-product" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg" data-i18n="action.add_product">+ 新增商品</button>
       </div>
       <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <table class="w-full text-sm">
           <thead class="bg-slate-50 text-slate-500 text-left">
             <tr>
-              <th class="px-4 py-3 font-medium w-16">图片</th>
-              <th class="px-4 py-3 font-medium w-24">型号</th>
-              <th class="px-4 py-3 font-medium w-28">分类</th>
-              <th class="px-4 py-3 font-medium">名称</th>
-              <th class="px-4 py-3 font-medium w-16">排序</th>
-              <th class="px-4 py-3 font-medium w-28 text-right">操作</th>
+              <th class="px-4 py-3 font-medium w-16" data-i18n="products.table.image">图片</th>
+              <th class="px-4 py-3 font-medium w-24" data-i18n="products.table.item">型号</th>
+              <th class="px-4 py-3 font-medium w-28" data-i18n="products.table.cat">分类</th>
+              <th class="px-4 py-3 font-medium" data-i18n="products.table.name">名称</th>
+              <th class="px-4 py-3 font-medium w-16" data-i18n="products.table.sort">排序</th>
+              <th class="px-4 py-3 font-medium w-28 text-right" data-i18n="products.table.actions">操作</th>
             </tr>
           </thead>
           <tbody id="product-tbody" class="divide-y divide-slate-100"></tbody>
         </table>
-        <div id="product-empty" class="hidden text-center text-slate-400 py-10">暂无商品</div>
+        <div id="product-empty" class="hidden text-center text-slate-400 py-10" data-i18n="products.empty">暂无商品</div>
       </div>
     </section>
 
     <!-- 招商申请 -->
     <section id="tab-partners" class="tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-slate-900">招商申请 <span id="partner-count" class="text-sm font-normal text-slate-400"></span></h2>
-        <button id="btn-refresh-partners" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg">刷新</button>
+        <h2 class="text-lg font-bold text-slate-900" data-i18n="partners.title">招商申请 <span id="partner-count" class="text-sm font-normal text-slate-400"></span></h2>
+        <button id="btn-refresh-partners" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg" data-i18n="action.refresh">刷新</button>
       </div>
       <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <table class="w-full text-sm">
           <thead class="bg-slate-50 text-slate-500 text-left">
             <tr>
-              <th class="px-4 py-3 font-medium">店铺名称</th>
-              <th class="px-4 py-3 font-medium">联系人</th>
-              <th class="px-4 py-3 font-medium">电话 / Viber</th>
-              <th class="px-4 py-3 font-medium">城市</th>
-              <th class="px-4 py-3 font-medium w-16">语言</th>
-              <th class="px-4 py-3 font-medium w-40">提交时间</th>
-              <th class="px-4 py-3 font-medium w-20 text-right">操作</th>
+              <th class="px-4 py-3 font-medium" data-i18n="partners.table.shop">店铺名称</th>
+              <th class="px-4 py-3 font-medium" data-i18n="partners.table.contact">联系人</th>
+              <th class="px-4 py-3 font-medium" data-i18n="partners.table.phone">电话 / Viber</th>
+              <th class="px-4 py-3 font-medium" data-i18n="partners.table.city">城市</th>
+              <th class="px-4 py-3 font-medium w-16" data-i18n="partners.table.lang">语言</th>
+              <th class="px-4 py-3 font-medium w-40" data-i18n="partners.table.submitted">提交时间</th>
+              <th class="px-4 py-3 font-medium w-20 text-right" data-i18n="products.table.actions">操作</th>
             </tr>
           </thead>
           <tbody id="partner-tbody" class="divide-y divide-slate-100"></tbody>
         </table>
-        <div id="partner-empty" class="hidden text-center text-slate-400 py-10">暂无招商申请</div>
+        <div id="partner-empty" class="hidden text-center text-slate-400 py-10" data-i18n="partners.empty">暂无招商申请</div>
       </div>
     </section>
 
     <!-- 用户管理 -->
     <section id="tab-users" class="tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-slate-900">用户列表</h2>
-        <button id="btn-add-user" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg">+ 新增用户</button>
+        <h2 class="text-lg font-bold text-slate-900" data-i18n="users.title">用户列表</h2>
+        <button id="btn-add-user" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg" data-i18n="action.add_user">+ 新增用户</button>
       </div>
       <div class="bg-white rounded-xl shadow-sm overflow-hidden max-w-2xl">
         <table class="w-full text-sm">
           <thead class="bg-slate-50 text-slate-500 text-left">
             <tr>
-              <th class="px-4 py-3 font-medium w-16">ID</th>
-              <th class="px-4 py-3 font-medium">用户名</th>
-              <th class="px-4 py-3 font-medium">创建时间</th>
-              <th class="px-4 py-3 font-medium w-20 text-right">操作</th>
+              <th class="px-4 py-3 font-medium w-16" data-i18n="users.table.id">ID</th>
+              <th class="px-4 py-3 font-medium" data-i18n="users.table.username">用户名</th>
+              <th class="px-4 py-3 font-medium" data-i18n="users.table.created">创建时间</th>
+              <th class="px-4 py-3 font-medium w-20 text-right" data-i18n="products.table.actions">操作</th>
             </tr>
           </thead>
           <tbody id="user-tbody" class="divide-y divide-slate-100"></tbody>
@@ -131,24 +135,24 @@
 
     <!-- 修改密码 -->
     <section id="tab-password" class="tab-panel hidden">
-      <h2 class="text-lg font-bold text-slate-900 mb-4">修改登录密码</h2>
+      <h2 class="text-lg font-bold text-slate-900 mb-4" data-i18n="password.title">修改登录密码</h2>
       <form id="password-form" class="bg-white rounded-xl shadow-sm p-6 max-w-md space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-600 mb-1">原密码</label>
+          <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="password.label.current">原密码</label>
           <input id="pw-old" type="password" autocomplete="current-password"
             class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-600 mb-1">新密码</label>
+          <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="password.label.new">新密码</label>
           <input id="pw-new" type="password" autocomplete="new-password"
             class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-600 mb-1">确认新密码</label>
+          <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="password.label.confirm">确认新密码</label>
           <input id="pw-new2" type="password" autocomplete="new-password"
             class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
-        <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg">保存新密码</button>
+        <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg" data-i18n="action.save">保存新密码</button>
       </form>
     </section>
   </main>
@@ -158,59 +162,59 @@
 <div id="product-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-start justify-center overflow-y-auto py-8 px-4">
   <form id="product-form" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg my-auto">
     <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-      <h3 id="product-modal-title" class="font-bold text-slate-900">新增商品</h3>
+      <h3 id="product-modal-title" class="font-bold text-slate-900" data-i18n="productModal.title.new">新增商品</h3>
       <button type="button" data-close-product class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
     </div>
     <div class="px-6 py-4 space-y-4">
       <input type="hidden" id="pf-id">
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-medium text-slate-600 mb-1">分类</label>
+          <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.category">分类</label>
           <select id="pf-cat" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="bag">背包包袋 (bag)</option>
-            <option value="bottle">儿童水杯 (bottle)</option>
-            <option value="lunch">饭盒餐包 (lunch)</option>
-            <option value="acc">文具配件 (acc)</option>
+            <option value="bag" data-cat-label="bag">背包包袋 (bag)</option>
+            <option value="bottle" data-cat-label="bottle">儿童水杯 (bottle)</option>
+            <option value="lunch" data-cat-label="lunch">饭盒餐包 (lunch)</option>
+            <option value="acc" data-cat-label="acc">文具配件 (acc)</option>
           </select>
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-600 mb-1">型号 (Item No.)</label>
-          <input id="pf-item" type="text" placeholder="如 U2116"
+          <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.item">型号 (Item No.)</label>
+          <input id="pf-item" type="text" placeholder="如 U2116" data-i18n-placeholder="productModal.placeholder.item"
             class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">名称</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.name">名称</label>
         <input id="pf-name" type="text"
           class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">描述</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.desc">描述</label>
         <textarea id="pf-desc" rows="4"
           class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">上传图片（可一次多选、也可多次追加；自动传阿里云 OSS）</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.upload">上传图片（可一次多选、也可多次追加；自动传阿里云 OSS）</label>
         <input id="pf-upload" type="file" accept="image/*" multiple
           class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-600 file:font-medium hover:file:bg-indigo-100 cursor-pointer">
         <p id="pf-upload-status" class="text-xs text-slate-400 mt-1 h-4"></p>
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">图片链接（每行一个 URL；上传后会自动追加到这里）</label>
-        <textarea id="pf-imgs" rows="4" placeholder="https://.../01.png&#10;https://.../02.png"
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.images">图片链接（每行一个 URL；上传后会自动追加到这里）</label>
+        <textarea id="pf-imgs" rows="4" placeholder="https://.../01.png&#10;https://.../02.png" data-i18n-placeholder="productModal.placeholder.images"
           class="w-full px-3 py-2.5 border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         <div id="pf-img-preview" class="flex flex-wrap gap-2 mt-2"></div>
       </div>
       <div class="w-full">
-        <label class="block text-sm font-medium text-slate-600 mb-1">排序（可选，留 0 自动排到最后；数字小的在前）</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="productModal.label.sort">排序（可选，留 0 自动排到最后；数字小的在前）</label>
         <input id="pf-sort" type="number" value="0"
           class="w-32 px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
       <p id="product-form-error" class="text-sm text-red-500"></p>
     </div>
     <div class="flex justify-end gap-3 px-6 py-4 border-t border-slate-100">
-      <button type="button" data-close-product class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-      <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg">保存</button>
+      <button type="button" data-close-product class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg" data-i18n="action.cancel">取消</button>
+      <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg" data-i18n="action.save">保存</button>
     </div>
   </form>
 </div>
@@ -219,25 +223,25 @@
 <div id="user-modal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center px-4">
   <form id="user-form" class="bg-white rounded-2xl shadow-2xl w-full max-w-sm">
     <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-      <h3 class="font-bold text-slate-900">新增用户</h3>
+      <h3 class="font-bold text-slate-900" data-i18n="userModal.title">新增用户</h3>
       <button type="button" data-close-user class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
     </div>
     <div class="px-6 py-4 space-y-4">
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">用户名</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="userModal.label.username">用户名</label>
         <input id="uf-username" type="text"
           class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-600 mb-1">密码</label>
+        <label class="block text-sm font-medium text-slate-600 mb-1" data-i18n="userModal.label.password">密码</label>
         <input id="uf-password" type="text"
           class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
       <p id="user-form-error" class="text-sm text-red-500"></p>
     </div>
     <div class="flex justify-end gap-3 px-6 py-4 border-t border-slate-100">
-      <button type="button" data-close-user class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-      <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg">创建</button>
+      <button type="button" data-close-user class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg" data-i18n="action.cancel">取消</button>
+      <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg" data-i18n="action.create">创建</button>
     </div>
   </form>
 </div>
@@ -254,6 +258,97 @@
   var TOKEN_KEY = 'vest_admin_token';
   var CAT_LABELS = { bag: '背包包袋', bottle: '儿童水杯', lunch: '饭盒餐包', acc: '文具配件' };
 
+  // 前端简易 i18n：从 /locales/{{lng}}/translation.json 拉取并应用到带 data-i18n 的节点
+  var LANG = (localStorage.getItem('vest_lang') || navigator.language || navigator.userLanguage || 'zh').split('-')[0];
+  var I18N = {};
+  function applyPlaceholders() {
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      var parts = key.split('.');
+      var v = parts.reduce(function (o, k) { return o && o[k]; }, I18N) || '';
+      if (v) el.placeholder = v;
+    });
+  }
+
+  function applyCategoryLabels() {
+    document.querySelectorAll('[data-cat-label]').forEach(function (el) {
+      var cat = el.getAttribute('data-cat-label');
+      if (cat && I18N.categories && I18N.categories[cat]) {
+        el.textContent = I18N.categories[cat] + ' (' + cat + ')';
+      }
+    });
+  }
+
+  function updateProductModalTitle() {
+    var title = $('product-modal-title');
+    if (!title) return;
+    var id = $('pf-id').value;
+    title.textContent = id ? t('productModal.title.edit') : t('productModal.title.new');
+  }
+
+  (async function loadLocale() {
+    try {
+      var res = await fetch('/locales/' + LANG + '/translation.json');
+      if (!res.ok) { LANG = 'zh'; res = await fetch('/locales/zh/translation.json'); }
+      I18N = await res.json();
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        var parts = key.split('.');
+        var v = parts.reduce(function (o, k) { return o && o[k]; }, I18N) || '';
+        if (v) el.textContent = v;
+      });
+      applyPlaceholders();
+      applyCategoryLabels();
+      if (I18N && I18N.categories) CAT_LABELS = I18N.categories;
+      var sel = document.getElementById('lang-select');
+      if (sel) sel.value = LANG;
+      updateProductModalTitle();
+      if (products && products.length) renderProducts();
+    } catch (e) { /* ignore */ }
+  })();
+
+  function t(key, vars) {
+    try {
+      var parts = key.split('.');
+      var v = parts.reduce(function (o, k) { return o && o[k]; }, I18N) || '';
+      if (!v) return key;
+      if (vars) {
+        Object.keys(vars).forEach(function (k) { v = v.replace(new RegExp('{{\\s*' + k + '\\s*}}', 'g'), String(vars[k])); });
+      }
+      return v;
+    } catch (e) { return key; }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('lang-select');
+    if (sel) {
+      sel.addEventListener('change', function () {
+        LANG = sel.value;
+        localStorage.setItem('vest_lang', LANG);
+        (async function () {
+          try {
+            var res = await fetch('/locales/' + LANG + '/translation.json');
+            if (!res.ok) res = await fetch('/locales/zh/translation.json');
+            I18N = await res.json();
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+              var key = el.getAttribute('data-i18n');
+              var parts = key.split('.');
+              var v = parts.reduce(function (o, k) { return o && o[k]; }, I18N) || '';
+              if (v) el.textContent = v;
+            });
+            applyPlaceholders();
+            applyCategoryLabels();
+            if (I18N && I18N.categories) CAT_LABELS = I18N.categories;
+            if (products && products.length) renderProducts();
+            loadUsers();
+            loadPartners();
+            updateProductModalTitle();
+          } catch (e) { /* ignore */ }
+        })();
+      });
+    }
+  });
+
   var token = localStorage.getItem(TOKEN_KEY) || '';
   var products = [];
 
@@ -265,6 +360,7 @@
   }
   function toast(msg, ok) {
     var t = $('toast');
+    if (!t) return;
     t.textContent = msg;
     t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg text-white text-sm shadow-lg ' + (ok === false ? 'bg-red-500' : 'bg-slate-800');
     t.classList.remove('hidden');
@@ -278,7 +374,7 @@
     opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
     if (token) opts.headers['Authorization'] = 'Bearer ' + token;
     var res = await fetch(API + path, opts);
-    if (res.status === 401) { doLogout(); throw new Error('登录已过期'); }
+    if (res.status === 401) { doLogout(); throw new Error(t('error.token_expired') || '登录已过期'); }
     var data = null;
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) throw new Error((data && data.error) || ('请求失败(' + res.status + ')'));
@@ -305,7 +401,7 @@
   // ---------- 登录 ----------
   $('login-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    $('login-error').textContent = '';
+    var _el = $('login-error'); if (_el) _el.textContent = '';
     try {
       var data = await api('/api/auth/login', {
         method: 'POST',
@@ -313,10 +409,10 @@
       });
       token = data.token;
       localStorage.setItem(TOKEN_KEY, token);
-      $('cur-user').textContent = data.username;
+      var _cur = $('cur-user'); if (_cur) _cur.textContent = data.username;
       showApp();
     } catch (err) {
-      $('login-error').textContent = err.message;
+      var _el2 = $('login-error'); if (_el2) _el2.textContent = err.message;
     }
   });
   $('btn-logout').addEventListener('click', doLogout);
@@ -347,7 +443,7 @@
   }
   function renderProducts() {
     var tb = $('product-tbody');
-    $('product-count').textContent = '共 ' + products.length + ' 个';
+    var _pc = $('product-count'); if (_pc) _pc.textContent = t('info.total_items', { n: products.length }).replace('{{n}}', products.length);
     $('product-empty').classList.toggle('hidden', products.length > 0);
     tb.innerHTML = products.map(function (p) {
       var img = (p.imgs && p.imgs[0]) || '';
@@ -361,16 +457,15 @@
         '<td class="px-4 py-2"><div class="line-clamp-2">' + esc(p.name) + '</div></td>' +
         '<td class="px-4 py-2 text-slate-400">' + esc(p.sort_order) + '</td>' +
         '<td class="px-4 py-2 text-right whitespace-nowrap">' +
-          '<button data-edit="' + p.id + '" class="text-indigo-600 hover:underline mr-3">编辑</button>' +
-          '<button data-del="' + p.id + '" class="text-red-500 hover:underline">删除</button>' +
+          '<button data-edit="' + p.id + '" class="text-indigo-600 hover:underline mr-3">' + t('action.edit') + '</button>' +
+          '<button data-del="' + p.id + '" class="text-red-500 hover:underline">' + t('action.delete') + '</button>' +
         '</td></tr>';
     }).join('');
   }
 
   var productModal = $('product-modal');
   function openProduct(p) {
-    $('product-form-error').textContent = '';
-    $('product-modal-title').textContent = p ? '编辑商品' : '新增商品';
+    var _pfe = $('product-form-error'); if (_pfe) _pfe.textContent = '';
     $('pf-id').value = p ? p.id : '';
     $('pf-cat').value = p ? p.cat : 'bag';
     $('pf-item').value = p ? p.item : '';
@@ -378,6 +473,7 @@
     $('pf-desc').value = p ? p.desc : '';
     $('pf-imgs').value = p && p.imgs ? p.imgs.join('\n') : '';
     $('pf-sort').value = p ? p.sort_order : 0;
+    updateProductModalTitle();
     renderImgPreview();
     productModal.classList.remove('hidden');
     document.body.classList.add('modal-open');
@@ -404,7 +500,7 @@
     var statusEl = $('pf-upload-status');
     var fd = new FormData();
     for (var i = 0; i < files.length; i++) fd.append('file', files[i]);
-    statusEl.textContent = '上传中（' + files.length + ' 张）...';
+    if (statusEl) statusEl.textContent = '上传中（' + files.length + ' 张）...';
     try {
       // 上传是 multipart，不能用 api()（它会强制 JSON 头）；手写 fetch，只带 Authorization，让浏览器自己设边界
       var res = await fetch(API + '/api/admin/upload', {
@@ -419,10 +515,10 @@
       var add = (data.urls || []).join('\n');
       $('pf-imgs').value = cur ? (cur + '\n' + add) : add;
       renderImgPreview();
-      statusEl.textContent = '已上传 ' + (data.urls || []).length + ' 张 ✅';
+      if (statusEl) statusEl.textContent = '已上传 ' + (data.urls || []).length + ' 张 ✅';
       input.value = '';
     } catch (e) {
-      statusEl.textContent = '上传失败：' + e.message;
+      if (statusEl) statusEl.textContent = '上传失败：' + e.message;
     }
   });
 
@@ -443,7 +539,7 @@
 
   $('product-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    $('product-form-error').textContent = '';
+    var _pfe2 = $('product-form-error'); if (_pfe2) _pfe2.textContent = '';
     var id = $('pf-id').value;
     var payload = {
       cat: $('pf-cat').value,
@@ -464,13 +560,13 @@
       closeProduct();
       loadProducts();
     } catch (err) {
-      $('product-form-error').textContent = err.message;
+      var _pfe3 = $('product-form-error'); if (_pfe3) _pfe3.textContent = err.message;
     }
   });
 
   async function delProduct(id) {
     var p = products.find(function (x) { return String(x.id) === String(id); });
-    if (!confirm('确定删除商品「' + (p ? p.name : id) + '」？此操作不可恢复。')) return;
+    if (!confirm(t('confirm.delete_product', { name: (p ? p.name : id) }) || ('确定删除商品「' + (p ? p.name : id) + '」？此操作不可恢复。'))) return;
     try {
       await api('/api/admin/products/' + id, { method: 'DELETE' });
       toast('已删除');
@@ -484,19 +580,19 @@
       var data = await api('/api/admin/users');
       var tb = $('user-tbody');
       tb.innerHTML = (data.users || []).map(function (u) {
-        var t = u.created_at ? String(u.created_at).replace('T', ' ').slice(0, 19) : '';
+        var createdAt = u.created_at ? String(u.created_at).replace('T', ' ').slice(0, 19) : '';
         return '<tr>' +
           '<td class="px-4 py-2 text-slate-400">' + esc(u.id) + '</td>' +
           '<td class="px-4 py-2 font-medium">' + esc(u.username) + '</td>' +
-          '<td class="px-4 py-2 text-slate-400">' + esc(t) + '</td>' +
-          '<td class="px-4 py-2 text-right"><button data-deluser="' + u.id + '" class="text-red-500 hover:underline">删除</button></td>' +
+          '<td class="px-4 py-2 text-slate-400">' + esc(createdAt) + '</td>' +
+          '<td class="px-4 py-2 text-right"><button data-deluser="' + u.id + '" class="text-red-500 hover:underline">' + t('action.delete') + '</button></td>' +
           '</tr>';
       }).join('');
     } catch (err) { toast(err.message, false); }
   }
   var userModal = $('user-modal');
   $('btn-add-user').addEventListener('click', function () {
-    $('user-form-error').textContent = '';
+    var _ufe = $('user-form-error'); if (_ufe) _ufe.textContent = '';
     $('uf-username').value = '';
     $('uf-password').value = '';
     userModal.classList.remove('hidden');
@@ -506,7 +602,7 @@
   });
   $('user-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    $('user-form-error').textContent = '';
+    var _ufe2 = $('user-form-error'); if (_ufe2) _ufe2.textContent = '';
     try {
       await api('/api/admin/users', {
         method: 'POST',
@@ -515,15 +611,15 @@
       userModal.classList.add('hidden');
       toast('已创建用户');
       loadUsers();
-    } catch (err) { $('user-form-error').textContent = err.message; }
+    } catch (err) { var _ufe3 = $('user-form-error'); if (_ufe3) _ufe3.textContent = err.message; }
   });
   $('user-tbody').addEventListener('click', async function (e) {
     var id = e.target.getAttribute && e.target.getAttribute('data-deluser');
     if (!id) return;
-    if (!confirm('确定删除该用户？')) return;
+    if (!confirm(t('confirm.delete_user') || '确定删除该用户？')) return;
     try {
       await api('/api/admin/users/' + id, { method: 'DELETE' });
-      toast('已删除用户');
+      toast(t('toast.user_deleted') || '已删除用户');
       loadUsers();
     } catch (err) { toast(err.message, false); }
   });
@@ -533,18 +629,18 @@
     try {
       var data = await api('/api/admin/partners');
       var list = data.partners || [];
-      $('partner-count').textContent = '共 ' + list.length + ' 条';
+      var _pc2 = $('partner-count'); if (_pc2) _pc2.textContent = '共 ' + list.length + ' 条';
       $('partner-empty').classList.toggle('hidden', list.length > 0);
       $('partner-tbody').innerHTML = list.map(function (p) {
-        var t = p.created_at ? String(p.created_at).replace('T', ' ').slice(0, 19) : '';
+        var createdAt = p.created_at ? String(p.created_at).replace('T', ' ').slice(0, 19) : '';
         return '<tr>' +
           '<td class="px-4 py-2 font-medium">' + esc(p.shop) + '</td>' +
           '<td class="px-4 py-2">' + esc(p.name) + '</td>' +
           '<td class="px-4 py-2">' + esc(p.phone) + '</td>' +
           '<td class="px-4 py-2">' + esc(p.city) + '</td>' +
           '<td class="px-4 py-2 text-slate-400">' + esc(p.lang) + '</td>' +
-          '<td class="px-4 py-2 text-slate-400">' + esc(t) + '</td>' +
-          '<td class="px-4 py-2 text-right"><button data-delpartner="' + p.id + '" class="text-red-500 hover:underline">删除</button></td>' +
+          '<td class="px-4 py-2 text-slate-400">' + esc(createdAt) + '</td>' +
+          '<td class="px-4 py-2 text-right"><button data-delpartner="' + p.id + '" class="text-red-500 hover:underline">' + t('action.delete') + '</button></td>' +
           '</tr>';
       }).join('');
     } catch (err) { toast(err.message, false); }
@@ -552,10 +648,10 @@
   $('partner-tbody').addEventListener('click', async function (e) {
     var id = e.target.getAttribute && e.target.getAttribute('data-delpartner');
     if (!id) return;
-    if (!confirm('确定删除这条招商申请？')) return;
+    if (!confirm(t('confirm.delete_partner') || '确定删除这条招商申请？')) return;
     try {
       await api('/api/admin/partners/' + id, { method: 'DELETE' });
-      toast('已删除');
+      toast(t('toast.partner_deleted') || '已删除');
       loadPartners();
     } catch (err) { toast(err.message, false); }
   });
@@ -579,7 +675,7 @@
   activateTab('products');
   if (token) {
     api('/api/auth/me').then(function (me) {
-      $('cur-user').textContent = me.username;
+      var _cur2 = $('cur-user'); if (_cur2) _cur2.textContent = me.username;
       showApp();
     }).catch(function () { showLogin(); });
   } else {

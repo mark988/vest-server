@@ -4,6 +4,20 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 
+const i18next = require('i18next');
+const Backend = require('i18next-fs-backend');
+const middleware = require('i18next-http-middleware');
+
+// 初始化 i18n（同步加载小量语言）
+i18next
+  .use(Backend)
+  .use(middleware.LanguageDetector)
+  .init({
+    fallbackLng: 'zh',
+    preload: ['zh', 'en'],
+    backend: { loadPath: path.join(__dirname, 'locales/{{lng}}/translation.json') },
+    detection: { order: ['querystring', 'header', 'cookie'], caches: [] },
+  });
 const pool = require('./db');
 const { initDatabase } = require('./init');
 const { signToken, verifyPassword, authRequired } = require('./auth');
@@ -15,6 +29,11 @@ const uploadRouter = require('./routes/upload');
 const app = express();
 app.use(express.json({ limit: '2mb' }));
 
+// i18n middleware: attach `req.t` and `req.language`
+app.use(middleware.handle(i18next));
+
+// 把 locales 目录当静态资源给前端读取（admin 页面会加载翻译文件）
+app.use('/locales', express.static(path.join(__dirname, 'locales')));
 // CORS：商品接口是公开数据；后台接口用 JWT(放在 Authorization 头，不依赖 Cookie) 保护，
 // 因此对所有来源开放是安全的——恶意站点即便跨域调用后台，也拿不到有效 token(存在受害者
 // 另一个源的 localStorage 里，跨源读不到)，且无 Cookie 即无 CSRF 风险。
@@ -29,17 +48,17 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.post('/api/auth/login', async (req, res) => {
   const username = String((req.body && req.body.username) || '').trim();
   const password = String((req.body && req.body.password) || '');
-  if (!username || !password) return res.status(400).json({ error: '请输入账号和密码' });
+  if (!username || !password) return res.status(400).json({ error: req.t('error.enter_username_password') });
   try {
     const [rows] = await pool.query('SELECT * FROM users WHERE username=?', [username]);
-    if (!rows.length) return res.status(401).json({ error: '账号或密码错误' });
+    if (!rows.length) return res.status(401).json({ error: req.t('error.invalid_credentials') });
     const ok = await verifyPassword(password, rows[0].password_hash);
-    if (!ok) return res.status(401).json({ error: '账号或密码错误' });
+    if (!ok) return res.status(401).json({ error: req.t('error.invalid_credentials') });
     const token = signToken(rows[0]);
     res.json({ token, username: rows[0].username });
   } catch (e) {
     console.error('[POST /api/auth/login]', e.message);
-    res.status(500).json({ error: '登录失败，请稍后再试' });
+    res.status(500).json({ error: req.t('error.login_failed') });
   }
 });
 

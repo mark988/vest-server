@@ -60,7 +60,7 @@ publicRouter.get('/products', async (req, res) => {
     res.json({ products: rows.map(rowToProduct) });
   } catch (e) {
     console.error('[GET /api/products]', e.message);
-    res.status(500).json({ error: '读取商品失败' });
+    res.status(500).json({ error: req.t('error.read_products_failed') });
   }
 });
 
@@ -75,7 +75,7 @@ adminRouter.get('/products', async (req, res) => {
     res.json({ products: rows.map(rowToProduct) });
   } catch (e) {
     console.error('[GET /api/admin/products]', e.message);
-    res.status(500).json({ error: '读取商品失败' });
+    res.status(500).json({ error: req.t('error.read_products_failed') });
   }
 });
 
@@ -97,7 +97,7 @@ adminRouter.post('/products', async (req, res) => {
     res.status(201).json({ product: rowToProduct(rows[0]) });
   } catch (e) {
     console.error('[POST /api/admin/products]', e.message);
-    res.status(500).json({ error: '新增商品失败' });
+    res.status(500).json({ error: req.t('error.create_product_failed') });
   }
 });
 
@@ -116,7 +116,7 @@ adminRouter.put('/products/:id', async (req, res) => {
     res.json({ product: rowToProduct(rows[0]) });
   } catch (e) {
     console.error('[PUT /api/admin/products/:id]', e.message);
-    res.status(500).json({ error: '更新商品失败' });
+    res.status(500).json({ error: req.t('error.update_product_failed') });
   }
 });
 
@@ -129,7 +129,7 @@ adminRouter.delete('/products/:id', async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     console.error('[DELETE /api/admin/products/:id]', e.message);
-    res.status(500).json({ error: '删除商品失败' });
+    res.status(500).json({ error: req.t('error.delete_product_failed') });
   }
 });
 
